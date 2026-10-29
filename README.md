@@ -1,5 +1,5 @@
-# Python-Conveyor
-The Python Sorting Conveyor is a robotics simulation project developed using Webots and Python. It simulates a conveyor belt that transports and sorts objects automatically. The project demonstrates robotics, automation, Python programming, and control systems in a virtual industrial environment.
+# Python Conveyor
+The Python Conveyor is a robotics simulation project developed using Webots and Python. It simulates a conveyor belt that transports and sorts objects automatically. The project demonstrates robotics, automation, Python programming, and control systems in a virtual industrial environment.
 # Project Objectives
 * To design and simulate a conveyor belt sorting system using Webots.
 * To use Python programming to control the conveyor and sorting mechanism.

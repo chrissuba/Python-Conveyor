@@ -10,4 +10,4 @@ The Python Conveyor is a robotics simulation project developed using Webots and 
 # Group Members
 1. Christopher Suba
 2. Mirve Saarainen
-3. Muhammad
+3. Muhammad Abdul Hadi Qamar

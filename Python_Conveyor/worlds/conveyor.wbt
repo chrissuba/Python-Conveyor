@@ -1,0 +1,670 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.00028234639769388964 -0.0002488885611167064 -0.9999999291674954 1.6965927238626757
+  position 0.47627435103792376 2.578843472304128 0.46298325503293913
+  follow "solid(1)"
+  followType "None"
+}
+DEF Robot Robot {
+  children [
+    DEF ARM_BASE Solid {
+      translation 0.2 0.1 0.8
+      children [
+        DEF J1 HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0 0.1 0
+          }
+          device [
+            DEF J1_MOTOR RotationalMotor {
+              acceleration 10
+              maxVelocity 1
+              maxTorque 20
+            }
+          ]
+          endPoint DEF J1_ROTATING_BASE Solid {
+            translation 0 0.1 0
+            children [
+              DEF J2 HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0 0.06 0
+                }
+                device [
+                  DEF J2_MOTOR RotationalMotor {
+                    maxVelocity 1
+                    maxTorque 20
+                  }
+                ]
+                endPoint DEF J2_UPPER_ARM Solid {
+                  translation 0 0.25 0
+                  children [
+                    DEF J3 HingeJoint {
+                      jointParameters HingeJointParameters {
+                        axis 0 0 1
+                        anchor 0 0.5 0
+                      }
+                      device [
+                        DEF J3_MOTOR RotationalMotor {
+                          maxVelocity 1
+                          maxTorque 15
+                        }
+                      ]
+                      endPoint DEF J3_FOREARM Solid {
+                        translation 0 0.5 0
+                        children [
+                          DEF J4 HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 0 1
+                              anchor 0 0.4 0
+                            }
+                            device [
+                              DEF J4_MOTOR RotationalMotor {
+                                maxVelocity 1
+                              }
+                            ]
+                            endPoint DEF J4_WRIST Solid {
+                              translation 0 0.4 0
+                              children [
+                                SliderJoint {
+                                  jointParameters JointParameters {
+                                    axis 0 0 -1
+                                    minStop -0.8
+                                    maxStop 0.08
+                                  }
+                                  device [
+                                    DEF RIGHT_GRIPPER_MOTOR LinearMotor {
+                                      name "RIGHT_GRIPPER_MOTOR"
+                                      maxVelocity 0.05
+                                      minPosition -0.08
+                                      maxPosition 0.08
+                                    }
+                                  ]
+                                  endPoint DEF RIGHT_FINGER Solid {
+                                    translation 0 0 0.08999999999999997
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance {
+                                          baseColor 0.18 0.2 0.23
+                                          roughness 0.5
+                                          metalness 0.5
+                                        }
+                                        geometry Box {
+                                          size 0.04 0.14 0.04
+                                        }
+                                      }
+                                    ]
+                                    boundingObject Box {
+                                      size 0.04 0.14 0.04
+                                    }
+                                    physics Physics {
+                                      density -1
+                                      mass 0.05
+                                    }
+                                  }
+                                }
+                                SliderJoint {
+                                  jointParameters JointParameters {
+                                    minStop -0.08
+                                    maxStop 0.08
+                                  }
+                                  device [
+                                    DEF LEFT_GRIPPER_MOTOR LinearMotor {
+                                      name "LEFT_GRIPPER_MOTOR"
+                                      maxVelocity 0.05
+                                      minPosition -0.08
+                                      maxPosition 0.07
+                                    }
+                                  ]
+                                  endPoint DEF LEFT_FINGER Solid {
+                                    translation 0 0 -0.08999999999999997
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance {
+                                          baseColor 0.18 0.2 0.23
+                                          roughness 0.5
+                                          metalness 0.5
+                                        }
+                                        geometry Box {
+                                          size 0.04 0.14 0.04
+                                        }
+                                      }
+                                    ]
+                                    name "solid(1)"
+                                    boundingObject Box {
+                                      size 0.04 0.14 0.04
+                                    }
+                                    physics Physics {
+                                      density -1
+                                      mass 0.05
+                                    }
+                                  }
+                                }
+                                Shape {
+                                  appearance PBRAppearance {
+                                    baseColor 0.18 0.2 0.23
+                                    roughness 0.4
+                                    metalness 0.7
+                                  }
+                                  geometry Box {
+                                    size 0.16 0.1 0.16
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 1 0.3 0.015
+                              roughness 0.4
+                              metalness 0.2
+                            }
+                            geometry Box {
+                              size 0.1 0.4 0.1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 1 0.35 0.02
+                        roughness 0.4
+                        metalness 0.3
+                      }
+                      geometry Box {
+                        size 0.12 0.5 0.12
+                      }
+                    }
+                  ]
+                }
+              }
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.25 0.25 0.25
+                }
+                geometry Cylinder {
+                  height 0.12
+                  radius 0.14
+                }
+              }
+            ]
+          }
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.25 0.25 0.28
+          }
+          geometry Cylinder {
+            height 0.2
+            radius 0.18
+          }
+        }
+      ]
+    }
+  ]
+  controller "conveyor_controller"
+  supervisor TRUE
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+DEF CONVEYOR Solid {
+  translation -0.77 0.05 0
+  children [
+    Pose {
+      translation -1.9 0.06 0
+      rotation 0 0 1 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.37 0.4
+            roughness 0.3
+            metalness 0.8
+          }
+          geometry Cylinder {
+            height 0.5
+            radius 0.08
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 1.9 0.06 0
+      rotation 0 0 1 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.35 0.37 0.4
+            roughness 0.3
+            metalness 0.8
+          }
+          geometry Cylinder {
+            height 0.5
+            radius 0.08
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.08 0.08 0.08
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box {
+        size 4 0.1 0.5
+      }
+    }
+    Pose {
+      translation 0 0.06 0.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.68 0.72
+            roughness 0.35
+            metalness 0.8
+          }
+          geometry Box {
+            size 4 0.12 0.06
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.06 -0.28
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.65 0.68 0.72
+            roughness 0.35
+            metalness 0.8
+          }
+          geometry Box {
+            size 4 0.12 0.06
+          }
+        }
+      ]
+    }
+  ]
+}
+DEF GREEN_CUBE Solid {
+  translation 0.7687999999999805 0.15 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 0.3
+        metalness 0
+      }
+      geometry Box {
+        size 0.12 0.12 0.12
+      }
+    }
+  ]
+  name "solid(2)"
+}
+DEF YELLOW_CUBE Solid {
+  translation 0.47119999999997886 0.15 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 0.3
+        metalness 0
+      }
+      geometry Box {
+        size 0.12 0.12 0.12
+      }
+    }
+  ]
+  name "solid(8)"
+}
+DEF RED_CUBE Solid {
+  translation 0.16879999999997766 0.15 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 0.3
+        metalness 0
+      }
+      geometry Box {
+        size 0.12 0.12 0.12
+      }
+    }
+  ]
+  name "solid(1)"
+}
+DEF BLUE_CUBE Solid {
+  translation -0.12880000000002229 0.15 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 0.3
+        metalness 0
+      }
+      geometry Box {
+        size 0.12 0.12 0.12
+      }
+    }
+  ]
+  name "solid(3)"
+}
+DEF RED_BIN Solid {
+  translation 0.25 0.05 0.5
+  children [
+    DEF back Pose {
+      translation 0 0.17 0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    DEF front Pose {
+      translation 0 0.17 -0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    DEF left Pose {
+      translation 0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    DEF right Pose {
+      translation -0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+      }
+      geometry Box {
+        size 0.35 0.1 0.35
+      }
+    }
+  ]
+  name "solid(4)"
+}
+DEF BLUE_BIN Solid {
+  translation 1.05 0.05 0.5
+  children [
+    Pose {
+      translation 0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.2 0.85
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.17 0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.2 0.85
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.17 -0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.2 0.85
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.2 0.85
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.02 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.2 0.85
+          }
+          geometry Box {
+            size 0.35 0.04 0.35
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+      }
+      geometry Box {
+        size 0.35 0.1 0.35
+      }
+    }
+  ]
+  name "solid(6)"
+}
+DEF GREEN_BIN Solid {
+  translation 0.65 0.05 0.5
+  children [
+    Pose {
+      translation 0 0.17 0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.17 -0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+      }
+      geometry Box {
+        size 0.35 0.1 0.35
+      }
+    }
+  ]
+  name "solid(5)"
+}
+DEF YELLOW_BIN Solid {
+  translation -0.15 0.05 0.5
+  children [
+    DEF back Pose {
+      translation 0 0.17 0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    DEF front Pose {
+      translation 0 0.17 -0.155
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.27 0.3 0.04
+          }
+        }
+      ]
+    }
+    DEF left Pose {
+      translation 0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    DEF right Pose {
+      translation -0.155 0.17 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.3 0.35
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+      }
+      geometry Box {
+        size 0.35 0.1 0.35
+      }
+    }
+  ]
+  name "solid(7)"
+}

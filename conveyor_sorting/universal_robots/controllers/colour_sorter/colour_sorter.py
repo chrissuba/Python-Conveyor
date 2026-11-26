@@ -16,17 +16,22 @@ timestep = int(robot.getBasicTimeStep())
 #  ds = robot.getDevice('dsname')
 #  ds.enable(timestep)
 
-ds = robot.getDevice('sorting_camera')
-ds.enable(timestep)
+camera = robot.getDevice('sorting_camera')
+camera.enable(timestep)
+camera.recognitionEnable(timestep)
 
-
-index = robot.getNumberOfDevices()
-for i in range(index):
-    print(robot.getDeviceByIndex(i).getName())
+#index = robot.getNumberOfDevices()
+#for i in range(index):
+#    print(robot.getDeviceByIndex(i).getName())
 
 # Main loop:
 # - perform simulation steps until Webots is stopping the controller
 while robot.step(timestep) != -1:
+    robjects = camera.getRecognitionObjects()
+    for robj in robjects:
+        print(robj.getId())
+        r,g,b = robj.getColors()[:3]
+        print(f"R={int(r*255)} G={int(g*255)} B={int(b*255)}")
     # Read the sensors:
     # Enter here functions to read sensor data, like:
     #  val = ds.getValue()

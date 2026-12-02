@@ -27,6 +27,7 @@ class Color(Enum):
     NONE = 0
     RED = 1
     BLUE = 2
+    UNKNOWN = 3  # MUHAMMAD: new value, an object with another colour (e.g. green)
     
 # color identification
 def convert_to_color(_r: float, _g: float, _b: float) -> Color:
@@ -42,7 +43,7 @@ def convert_to_color(_r: float, _g: float, _b: float) -> Color:
         return Color.BLUE
     else:
         log("Color does not match!")
-        return Color.NONE
+        return Color.UNKNOWN  # MUHAMMAD: was Color.NONE
 
 # time stamp for printouts
 def log(info = ""):
@@ -71,6 +72,54 @@ obj_id = -1
 # set object color
 colordetect = Color.NONE
 
+# MUHAMMAD: ---------- gripper setup (new) ----------
+# finger names and close value are taken from the ure_can_grasper example
+FINGER_NAMES = ("finger_1_joint_1", "finger_2_joint_1", "finger_middle_joint_1")
+CLOSE_POSITION = 0.85   # rad
+
+fingers = []
+for name in FINGER_NAMES:
+    finger = robot.getDevice(name)
+    if finger is None:
+        raise RuntimeError("Finger motor not found: " + name)
+    finger.setVelocity(min(0.5, finger.getMaxVelocity()))  # slow and safe
+    fingers.append(finger)
+
+# gripper states
+class Grip(Enum):
+    OPEN = 0
+    CLOSED = 1
+
+grip_state = Grip.OPEN
+
+def open_gripper():
+    global grip_state
+    for f in fingers:
+        f.setPosition(f.getMinPosition())
+    grip_state = Grip.OPEN
+    log("Gripper: open")
+
+def close_gripper():
+    global grip_state
+    for f in fingers:
+        # min() keeps the target inside the motor limit
+        f.setPosition(min(CLOSE_POSITION, f.getMaxPosition()))
+    grip_state = Grip.CLOSED
+    log("Gripper: closed")
+
+open_gripper()   # start with the gripper open
+# MUHAMMAD: ---------- end of gripper setup ----------
+
+# MUHAMMAD: ---------- counters (new) ----------
+# each counter goes up ONCE per object, never on every loop step
+red_count = 0
+blue_count = 0
+unknown_count = 0
+
+def print_counters():
+    log(f"COUNTERS red={red_count} blue={blue_count} unknown={unknown_count}")
+# MUHAMMAD: ---------- end of counters ----------
+
 # Main loop:
 # - perform simulation steps until Webots is stopping the controller
 while robot.step(timestep) != -1:
@@ -97,17 +146,23 @@ while robot.step(timestep) != -1:
                 # color of can determination and specified destination
                 # use colordetect here
                 log(f"Can found: {obj_id} with color: {colordetect}")
-                log("Tracking to crate of same color")
-                # if color is correct
-                armstate = State.PICK
-                # if color is wrong
-                # armstate = State.ERROR
+                # MUHAMMAD: changed, only red or blue goes on to PICK
+                if colordetect == Color.RED or colordetect == Color.BLUE:
+                    log("Tracking to crate of same color")
+                    armstate = State.PICK
+                else:
+                    # MUHAMMAD: unknown colour or nothing seen, do NOT pick it up
+                    unknown_count += 1
+                    print_counters()
+                    do_once = True
+                    armstate = State.WAITING
                 
             case State.PICK:
                 timecounter = 8
                 # firmly grasp it
                 log("Firmly grasping")
                 armstate = State.TRANSFER
+                close_gripper()  # MUHAMMAD: added
                 
             case State.TRANSFER:
                 timecounter = 8
@@ -119,12 +174,20 @@ while robot.step(timestep) != -1:
                 timecounter = 8
                 # let it go
                 log("Letting go")
+                # MUHAMMAD: count the object once, when it is released
+                if colordetect == Color.RED:
+                    red_count += 1
+                elif colordetect == Color.BLUE:
+                    blue_count += 1
+                print_counters()
                 armstate = State.RETURN
+                open_gripper()  # MUHAMMAD: added
             
             case State.RETURN:
                 timecounter = 8
                 # baby come back
                 log("Heading home")
+                colordetect = Color.NONE  # MUHAMMAD: reset so an old colour is not reused
                 do_once = True
                 armstate = State.WAITING
             

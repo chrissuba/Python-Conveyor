@@ -1,6 +1,7 @@
 """colour_sorter controller."""
 
 import time
+from random import uniform
 from math import pi             # pi for rotation configuration (rad)
 from datetime import datetime   # for timestamps
 from enum import Enum           # for classification
@@ -120,15 +121,17 @@ def close_gripper() -> None:
     log("Gripper: closed")
 
 
-def move_to_crate(color: Color) -> None:
+def move_to_crate(color: Color, variable_amount: float = 0.0) -> None:
     """Move to specified crate"""
     match color:
         case Color.RED:
             for arm_motor in UR5E_CONFIGURATION.arm_motors:
-                arm_motor.motor.setPosition(arm_motor.position_red)
+                new_pos = uniform(arm_motor.position_red - variable_amount, arm_motor.position_red + variable_amount)
+                arm_motor.motor.setPosition(new_pos)
         case Color.BLUE:
             for arm_motor in UR5E_CONFIGURATION.arm_motors:
-                arm_motor.motor.setPosition(arm_motor.position_blue)
+                new_pos = uniform(arm_motor.position_blue - variable_amount, arm_motor.position_blue + variable_amount)
+                arm_motor.motor.setPosition(new_pos)
 
 
 def move_out_of_way() -> None:
@@ -226,8 +229,8 @@ UR5E_CONFIGURATION.arm_motors.append(
     MotorConfig(
         name="wrist_1_joint",
         motor=robot.getDevice("wrist_1_joint"),
-        position_red=-2.38,
-        position_blue=-2.38,
+        position_red=-2.45,
+        position_blue=-2.45,
         position_unknown=0.0,
         )
     )
@@ -304,7 +307,7 @@ UR5E_CONFIGURATION.all_sensors.append(
     SensorConfig(
         name="wrist_1_joint_sensor",
         sensor=robot.getDevice("wrist_1_joint_sensor"),
-        sensor_tol=-2.3,
+        sensor_tol=-2.4,
         note="Tolerance is max, must be less than to activate."
     )
 )
@@ -448,7 +451,7 @@ def transfer_call() -> None:
     log("Moving to crate!")
     if colordetect == Color.RED or colordetect == Color.BLUE:
         timecounter = TIMESTEP_COUNTER
-        move_to_crate(colordetect)
+        move_to_crate(colordetect, variable_amount=0.04)
         armstate = State.RELEASE
     else:
         errorstate = ErrorState.UNKNOWN_COLOR
@@ -473,7 +476,7 @@ def verify_call() -> None:
     Verify that the can and the crate are of the same color.
     If can deposited into wrong crate or unknown color added to crate, error out.
     """
-    global armstate, red_count, blue_count, errorstate
+    global armstate, red_count, blue_count, errorstate, timecounter
     if detect_crate_color() == colordetect and colordetect == Color.RED:
         log("Verified red can to red crate!")
         red_count += 1

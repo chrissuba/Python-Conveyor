@@ -13,3 +13,5 @@ The Python Conveyor is a robotics simulation project developed using Webots and 
 3. Muhammad Abdul Hadi Qamar
 
 Disclaimer: Some AI has been used for gripper and obstruction detection. Acquired help from a [software developer](https://github.com/koodikeitto)
+
+Link to [flow chart](https://mm.tt/app/map/4125424435?t=NwDMmDYBLg) that was used for initial planning
